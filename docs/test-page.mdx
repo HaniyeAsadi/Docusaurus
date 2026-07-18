@@ -1,0 +1,57 @@
+---
+access: 
+  - admin
+  - editor
+---
+
+# Test Page
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
+
+[رفتن به Intro](./intro)
+
+
+<Tabs>
+  <TabItem value="java" label="Java">
+
+```java
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Hello Java");
+    }
+}
+```
+</TabItem>
+<TabItem value="curl" label="Curl">
+
+```curl
+curl --location 'http://localhost:8080/api/users' \
+--header 'Authorization: Bearer token'
+```
+</TabItem> 
+<TabItem value="response" label="Response">
+
+```json
+{
+  "status": "SUCCESS",
+  "message": "Payment completed"
+}
+```
+
+![Test Image](/img/undraw_docusaurus_mountain.svg)
+</TabItem>
+</Tabs>
+
+```mermaid
+graph TD
+    A[User] --> B[Keycloak]
+    B --> C[JWT Token]
+    C --> D[API]
+```
+
+
+[Download API PDF](/files/api.pdf)
+
+![Test Image](/img/undraw_docusaurus_react.svg)

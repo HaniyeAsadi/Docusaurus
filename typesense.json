@@ -1,0 +1,21 @@
+{
+  "index_name": "docs",
+  "start_urls": [
+    "http://localhost:3000/docs/intro"
+  ],
+  "sitemap_urls": [
+    "http://localhost:3000/sitemap.xml"
+  ],
+  "selectors": {
+    "lvl0": {
+      "selector": "h1",
+      "default_value": "Documentation"
+    },
+    "lvl1": "h2",
+    "lvl2": "h3",
+    "content": "article"
+  },
+  "custom_settings": {
+    "facet_by": "language"
+  }
+}

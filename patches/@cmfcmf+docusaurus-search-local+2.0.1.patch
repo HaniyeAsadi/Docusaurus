@@ -1,0 +1,13 @@
+diff --git a/node_modules/@cmfcmf/docusaurus-search-local/lib/server/index.js b/node_modules/@cmfcmf/docusaurus-search-local/lib/server/index.js
+index 5a58024..57adbf8 100644
+--- a/node_modules/@cmfcmf/docusaurus-search-local/lib/server/index.js
++++ b/node_modules/@cmfcmf/docusaurus-search-local/lib/server/index.js
+@@ -4,7 +4,7 @@ import util from "util";
+ import { Joi } from "@docusaurus/utils-validation";
+ import { html2text, getDocusaurusTag } from "./parse";
+ import logger from "./logger";
+-const lunr = require("../lunr.js");
++const lunr = require("../../../../src/search/lunr-fa");
+ const readFileAsync = util.promisify(fs.readFile);
+ const writeFileAsync = util.promisify(fs.writeFile);
+ function urlMatchesPrefix(url, prefix) {

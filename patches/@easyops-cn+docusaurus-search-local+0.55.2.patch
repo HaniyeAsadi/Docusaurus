@@ -1,0 +1,49 @@
+diff --git a/node_modules/@easyops-cn/docusaurus-search-local/dist/server/server/utils/buildIndex.js b/node_modules/@easyops-cn/docusaurus-search-local/dist/server/server/utils/buildIndex.js
+index 821d58f..b42fbc9 100644
+--- a/node_modules/@easyops-cn/docusaurus-search-local/dist/server/server/utils/buildIndex.js
++++ b/node_modules/@easyops-cn/docusaurus-search-local/dist/server/server/utils/buildIndex.js
+@@ -19,7 +19,7 @@ function buildIndex(allDocuments, { language, removeDefaultStopWordFilter, remov
+         if (constants_1.LANGUAGES_NEED_WORDCUT.some((item) => language.includes(item))) {
+             lunr_1.default.wordcut = require("lunr-languages/wordcut");
+         }
+-        for (const lang of language.filter((item) => item !== "en" && item !== "zh")) {
++        for (const lang of language.filter((item) => item !== "en" && item !== "zh" && item !== "fa")) {
+             require(`lunr-languages/lunr.${lang}`)(lunr_1.default);
+         }
+         if (language.includes("zh")) {
+@@ -27,6 +27,35 @@ function buildIndex(allDocuments, { language, removeDefaultStopWordFilter, remov
+             loadUserDict(zhUserDict, zhUserDictPath);
+             require("../../shared/lunrLanguageZh").lunrLanguageZh(lunr_1.default, tokenizer);
+         }
++        if (language.includes("fa")) {
++            lunr_1.default.Pipeline.registerFunction(function persianNormalizer(token) {
++                return token.update(function(str) {
++                    return str
++                        .replace(/ك/g, '\u06A9')   // ک
++                        .replace(/ي/g, '\u06CC')   // ی
++                        .replace(/\u200c/g, ' ')   // نیم‌فاصله
++                        .replace(/\u200f/g, '')
++                        .replace(/\u200e/g, '')
++                        .replace(/[\u0623\u0625\u0622]/g, '\u0627') // انواع الف به ا
++                        .replace(/\u0629/g, '\u0647')  // ة به ه
++                        .replace(/\u0624/g, '\u0648')  // ؤ به و
++                        .replace(/[\u060C\u061B\u061F\u00AB\u00BB]/g, ' '); // علائم نگارشی
++                });
++            }, 'persianNormalizer');
++
++            lunr_1.default.fa = function() {
++                this.pipeline.reset();
++                this.pipeline.add(
++                    lunr_1.default.trimmer,
++                    lunr_1.default.Pipeline.getRegisteredFunction('persianNormalizer')
++                );
++                this.searchPipeline.reset();
++                this.searchPipeline.add(
++                    lunr_1.default.trimmer,
++                    lunr_1.default.Pipeline.getRegisteredFunction('persianNormalizer')
++                );
++            };
++        }
+         if (language.length > 1) {
+             require("lunr-languages/lunr.multi")(lunr_1.default);
+         }
