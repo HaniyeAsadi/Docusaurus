@@ -99,6 +99,8 @@ async function main() {
 
     const parsed = matter(raw);
 
+    const unit = parsed.data.unit || null;
+
     const content = parsed.content
       .replace(/import .*;/g, "")
       .replace(/\[.*\]\(.*\)/g, "")
@@ -147,7 +149,7 @@ async function main() {
         ],
 
         item_priority: 1,
-        unit: parsed.data.unit || null,
+        unit,
 
         access: parsed.data.access || [],
     };

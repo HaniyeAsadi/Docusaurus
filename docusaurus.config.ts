@@ -192,6 +192,7 @@ const config: Config = {
 
       typesenseSearchParameters: {
         query_by: 'hierarchy.lvl0,content',
+        filter_by: 'language:=en && docusaurus_tag:=[default,docs-default-current]',
       },
 
       contextualSearch: true,
