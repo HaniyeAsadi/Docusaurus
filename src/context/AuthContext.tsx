@@ -4,7 +4,7 @@ import Cookies from 'js-cookie';
 import { Role, USERS } from '../config/roles';
 import { Unit } from '../config/units';
 
-interface User {
+export interface User {
   id:       number;
   username: string;
   name:     string;

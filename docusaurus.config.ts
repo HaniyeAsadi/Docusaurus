@@ -34,6 +34,24 @@ const config: Config = {
 
   onBrokenLinks: 'throw',
 
+
+  scripts: [
+    {
+      src: 'https://cdn.example.com/script.js',
+      async: true,
+    },
+  ],
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {
+        type: 'text/javascript',
+      },
+      innerHTML: `
+        window.__TYPESENSE_API_KEY__ = 'sKsTWWepAu3YWApGsGRVYux6fbKt8rTg';
+      `,
+    },
+  ],
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
   // may want to replace "en" with "zh-Hans".

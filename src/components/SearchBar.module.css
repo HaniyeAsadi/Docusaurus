@@ -1,0 +1,255 @@
+.searchContainer {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Input Wrapper */
+.searchInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  font-size: 14px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  direction: rtl;
+  outline: none;
+}
+
+.searchInput:hover {
+  border-color: #b0b0b0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.searchInput:focus {
+  border-color: #0066cc;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.clearButton {
+  position: absolute;
+  left: 12px;
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.clearButton:hover {
+  color: #333;
+}
+
+/* Results Container */
+.resultsContainer {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  max-height: 500px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+/* Loading State */
+.loadingState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  color: #666;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #e0e0e0;
+  border-top-color: #0066cc;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Results List */
+.resultsList {
+  padding: 8px;
+}
+
+.resultItem {
+  display: block;
+  padding: 12px;
+  margin: 4px 0;
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.resultItem:hover {
+  background: #f5f5f5;
+  border-left-color: #0066cc;
+  transform: translateX(-4px);
+}
+
+.resultHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.resultTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0066cc;
+  flex: 1;
+}
+
+.resultSubtitle {
+  font-size: 12px;
+  color: #999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+.resultContent {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+  max-height: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+}
+
+.resultContent :global(mark) {
+  background: #fff3cd;
+  color: #d39e00;
+  font-weight: 600;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.unitBadge {
+  display: inline-block;
+  font-size: 11px;
+  background: #e7f3ff;
+  color: #0066cc;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.resultFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #999;
+}
+
+.resultIndex {
+  font-size: 11px;
+  color: #ccc;
+}
+
+.readMore {
+  color: #0066cc;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.resultItem:hover .readMore {
+  opacity: 1;
+}
+
+/* No Results */
+.noResults {
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.noResultsIcon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.noResults h5 {
+  margin: 12px 0 6px;
+  font-size: 14px;
+  color: #333;
+}
+
+.noResults p {
+  margin: 0;
+  font-size: 13px;
+  color: #999;
+}
+
+/* Scrollbar */
+.resultsContainer::-webkit-scrollbar {
+  width: 6px;
+}
+
+.resultsContainer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.resultsContainer::-webkit-scrollbar-thumb {
+  background: #ddd;
+  border-radius: 3px;
+}
+
+.resultsContainer::-webkit-scrollbar-thumb:hover {
+  background: #bbb;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .searchContainer {
+    max-width: 100%;
+  }
+
+  .resultItem {
+    padding: 10px;
+  }
+
+  .resultsContainer {
+    max-height: 400px;
+  }
+
+  .resultSubtitle {
+    max-width: 150px;
+  }
+}
